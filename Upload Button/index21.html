@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Upload Button</title>
+
+  <link rel="stylesheet" href="style21.css">
+
+  <!-- Boxicons -->
+  <link href='https://unpkg.com/boxicons@2.0.7/css/boxicons.min.css' rel='stylesheet'>
+
+</head>
+
+<body>
+
+  <div class="button">
+    <div class="text-icon">
+      <i class="bx bx-upload"></i> <!-- ícone alterado -->
+      <span class="text">Enviar Arquivo</span> <!-- texto em PT -->
+    </div>
+  </div>
+
+  <script>
+    const button = document.querySelector(".button"),
+    text = document.querySelector(".text");
+
+    button.addEventListener("click", ()=>{
+      button.classList.add("progress");
+      text.innerText = "Enviando...";
+      
+      setTimeout(()=>{
+        button.classList.remove("progress");
+        text.innerText = "Enviado ✔";
+      },6000);
+    });
+  </script>
+
+</body>
+</html>

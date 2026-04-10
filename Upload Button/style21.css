@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins',sans-serif;
+}
+
+body{
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef3f8;
+}
+
+.button{
+  position: relative;
+  height: 55px;
+  max-width: 300px;
+  width: 100%;
+  background: #0ea5a5; /* NOVA COR */
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.button:hover{
+  transform: scale(1.03);
+}
+
+.button::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #06b6d4, #22c55e); /* GRADIENTE */
+  border-radius: 8px;
+}
+
+.button.progress::before{
+  animation: progress 6s ease-in-out forwards;
+}
+
+@keyframes progress {
+  0%{ left: -100%; }
+  25%{ left: -70%; }
+  50%{ left: -40%; }
+  75%{ left: -10%; }
+  100%{ left: 0%; }
+}
+
+.button .text-icon{
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button .text-icon i,
+.button .text-icon span{
+  position: relative;
+  color: #fff;
+  font-size: 24px;
+}
+
+.button .text-icon span{
+  font-size: 18px;
+  font-weight: 500;
+  margin-left: 10px;
+}
